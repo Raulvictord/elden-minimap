@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Elden Minimap: mod de minimapa para Elden Ring (PC). É uma DLL em Rust (cdylib) carregada
+  pelo me3 dentro do processo do jogo. Desenha com hudhook (Dear ImGui sobre DirectX 12) e lê
+  o jogo com o crate `eldenring` (fromsoftware-rs), numa revisão que suporta o jogo 2.7.x.
+
+  Restrições que valem para qualquer change (detalhes no CLAUDE.md):
+  - `panic = "abort"`: um pânico derruba o jogo inteiro. Nada de `unwrap` em dados do jogo.
+  - O jogo só é lido na task do jogo (`game::update`); a thread de desenho lê uma cópia.
+  - O hudhook vaza o buffer de cada envio de textura: não recarregar a cada frame.
+  - Os detalhes de entrada (`input.rs`) corrigiram problemas reais; mover, não reescrever.
+  - Textos do mod, comentários e documentos em português.
+  - Crédito MIT ao kubilaiswf é mantido.
+
+  Validação: `cargo build --release` sem avisos (com o jogo fechado), `cargo clippy`,
+  `cargo test` para a lógica pura, e teste manual no jogo feito pelo dono do projeto
+  (minimapa, radar com R3/F6, menu com L3/Insert, toque curto em L3/R3, mouse no menu,
+  direcional no painel do radar).
+
+rules:
+  proposal:
+    - Escrever em português.
+    - Dizer se o comportamento visto pelo jogador muda ou não.
+  specs:
+    - Texto em português; manter as palavras-chave SHALL / WHEN / THEN do formato.
+  tasks:
+    - Cada grupo termina com build sem avisos; cada change termina com o teste no jogo.
+    - Trabalhar num branch por change; a main só recebe depois do teste no jogo.
+    - Commits sem Co-Authored-By nem outra atribuição ao Claude.
