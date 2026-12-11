@@ -1,0 +1,8 @@
+profileVersion = "v1"
+
+[[supports]]
+game = "eldenring"
+
+# A DLL compilada por `cargo build --release` (caminho relativo a este arquivo).
+[[natives]]
+path = 'target/release/elden_minimap.dll'

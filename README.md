@@ -78,17 +78,28 @@ por 20 s e fica fora do caminho, em vez de arriscar um crash.
 
 ## Compilar e rodar
 
+Precisa do [Rust](https://rustup.rs) (toolchain MSVC), do Visual Studio Build Tools com C++ e do
+[me3](https://github.com/garyttierney/me3).
+
 ```
 cargo build --release
+me3 launch --profile minimap.me3
 ```
 
-Perfil do me3: `..\me3-windows-amd64\eldenring-minimap.me3`, que carrega
-`target\release\elden_minimap.dll`. O `minimap.ini` é criado ao lado da DLL.
-Compile com o jogo fechado (o Windows trava a DLL enquanto ele está aberto).
+O `minimap.me3` carrega `target/release/elden_minimap.dll`. O `minimap.ini` e o `minimap.log`
+são criados ao lado da DLL. Compile com o jogo fechado (o Windows trava a DLL enquanto ele está
+aberto).
 
-## Referências
+Para usar junto de outros mods, adicione a DLL ao perfil `.me3` deles:
 
-Em `..\referencias\` (não são compiladas):
+```toml
+[[natives]]
+path = 'C:\caminho\para\elden-minimap\target\release\elden_minimap.dll'
+```
 
-- `kubilaiswf-minimap\` — o projeto original em que este se baseia (clone do GitHub).
-- `elden-minimap-etapa3\` — nossa versão anterior, com a bússola própria.
+## Créditos
+
+- [kubilaiswf's Minimap](https://github.com/kubilaiswf/kubilaiswf-minimap) (MIT), o projeto
+  em que este se baseia: mapa, leitura do jogo, marcadores, sinalizadores e co-op. Os créditos
+  dele (fromsoftware-rs, hudhook, Map for Goblins e outros) estão no README original e em
+  `package/THIRD-PARTY-NOTICES.txt`.
