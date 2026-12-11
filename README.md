@@ -10,6 +10,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
 </p>
 
+<p align="center"><img src="assets/screenshots/minimapa.jpg" alt="O minimapa no canto superior direito da tela, em jogo" width="880"></p>
+
 <p align="center">
   <b><a href="https://github.com/Raulvictord/elden-minimap/releases/latest">Baixar</a></b> ·
   <a href="#instalação">Instalação</a> ·
@@ -20,6 +22,8 @@
 O mapa fica no canto da tela, gira com a câmera e mostra graças, sinalizadores e marcadores à sua
 volta. Segure **R3** para abrir um radar grande no centro da tela, com zoom até o mapa inteiro, sem
 parar o jogo. Segure **L3** para mudar tudo num menu dentro do jogo.
+
+<p align="center"><img src="assets/screenshots/minimapa-close.jpg" alt="Close do minimapa: o mapa do jogo, a seta do personagem e a rosa dos ventos N / L / S / O girando com a câmera" width="300"></p>
 
 ## Recursos
 
