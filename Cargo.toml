@@ -1,0 +1,39 @@
+[package]
+name = "elden-minimap"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+# Baseado em kubilaiswf's Minimap (MIT): https://github.com/kubilaiswf/kubilaiswf-minimap
+
+[lib]
+# cdylib = gera uma .dll "C-compatível", que o me3 carrega no processo do jogo.
+crate-type = ["cdylib"]
+
+# O `eldenring` publicado no crates.io só conhece a versão 2.6.2 do jogo; esta revisão
+# do repositório suporta a 2.7.x (o jogo aqui é 2.7.2.0).
+[dependencies]
+eldenring = { git = "https://github.com/vswarte/fromsoftware-rs", rev = "09a4208ac26af4ae07b08c5273ee0e89faf97cb8" }
+fromsoftware-shared = { git = "https://github.com/vswarte/fromsoftware-rs", rev = "09a4208ac26af4ae07b08c5273ee0e89faf97cb8" }
+hudhook = { version = "0.9.3", default-features = false, features = ["dx12"] }
+aes = "0.8"
+rsa = { version = "0.9", features = ["pem"] }
+libloading = "0.8"
+texture2ddecoder = "0.1"
+png = "0.17"
+flate2 = "1"
+pelite = "0.10"
+# Mesma versão que o hudhook usa; só liga as APIs de cursor/teclado que faltam lá.
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+# Um pânico não pode atravessar o hook do DirectX: abortar é mais previsível.
+panic = "abort"
+strip = true
