@@ -23,7 +23,7 @@ O mapa fica no canto da tela, gira com a câmera e mostra graças, sinalizadores
 volta. Segure **R3** para abrir um radar grande no centro da tela, com zoom até o mapa inteiro, sem
 parar o jogo. Segure **L3** para mudar tudo num menu dentro do jogo.
 
-<p align="center"><img src="assets/screenshots/minimapa-close.jpg" alt="Close do minimapa: o mapa do jogo, a seta do personagem e a rosa dos ventos N / L / S / O girando com a câmera" width="300"></p>
+<p align="center"><img src="assets/screenshots/closeups.jpg" alt="Recortes: o minimapa com a rosa dos ventos, o radar grande com marcadores e o painel de opções, e o menu de opções" width="880"></p>
 
 ## Recursos
 
@@ -41,6 +41,12 @@ parar o jogo. Segure **L3** para mudar tudo num menu dentro do jogo.
 - **Fica fora do caminho**: some em menus, telas de carregamento e cavernas, e opcionalmente em
   lutas contra chefes.
 - **Sem conflito com o controle**: um toque rápido em L3/R3 continua agachando e travando a mira.
+
+<p align="center">
+  <img src="assets/screenshots/radar.jpg" alt="O radar grande no centro da tela, com o mapa inteiro, os marcadores e o painel de opções ao lado" width="430">
+  <img src="assets/screenshots/menu.jpg" alt="O menu de opções aberto no jogo" width="430">
+</p>
+<p align="center"><sub>À esquerda, o radar grande (segure R3). À direita, o menu de opções (segure L3).</sub></p>
 
 ## Instalação
 
