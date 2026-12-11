@@ -25,45 +25,85 @@ Baseado em [kubilaiswf's Minimap](https://github.com/kubilaiswf/kubilaiswf-minim
 
 ## Instalação
 
+### 1. Antes de tudo
+
 1. **Faça backup do seu save.** O mod não altera o save, mas é boa prática antes de usar
    qualquer mod. Copie a pasta `%APPDATA%\EldenRing` para outro lugar.
-2. Baixe o `elden-minimap-vX.Y.Z.zip` na página de **Releases** e extraia em qualquer pasta.
-   Sai uma pasta `elden-minimap` com:
+2. Baixe o `elden-minimap-vX.Y.Z.zip` na página de **Releases** e extraia. Sai uma pasta
+   `elden-minimap` com:
    - `elden-minimap.dll`, o mod;
-   - `elden-minimap.me3`, um perfil do me3 pronto para usar o minimapa sozinho.
-3. Escolha como abrir o jogo:
+   - `elden-minimap.me3`, um perfil do me3 para usar o minimapa sozinho.
 
-### Só com o minimapa
+### 2. Qual me3 você tem?
 
-- **me3 instalado:** dois cliques em `elden-minimap.me3`.
-- **me3 portátil:** pelo terminal, com os caminhos da sua máquina:
+| | me3 instalado | me3 portátil |
+| --- | --- | --- |
+| Como você baixou | o instalador (`.exe`) | o zip `me3-windows-amd64.zip` |
+| Como você abre o jogo com mods | dois cliques num arquivo `.me3` | dois cliques no `launch-eldenring-mods.bat` |
+| Onde ele fica | o instalador cuida; você não mexe na pasta | uma pasta sua com `bin\me3.exe`, `eldenring-default.me3` e `launch-eldenring-mods.bat` |
 
-  ```powershell
-  & "C:\caminho\me3-windows-amd64\bin\me3.exe" launch --profile "C:\caminho\elden-minimap\elden-minimap.me3"
-  ```
+Siga só a seção do seu.
 
-### Junto com outros mods
+### 3a. me3 instalado
 
-Adicione a DLL ao perfil `.me3` que você já usa e continue abrindo o jogo do jeito de sempre
-(dois cliques no perfil, ou o `launch-eldenring-mods.bat` do me3 portátil). No fim do arquivo:
+**Só com o minimapa:** deixe a pasta `elden-minimap` onde quiser e dê dois cliques em
+`elden-minimap.me3`. Pronto.
+
+**Junto com outros mods:** abra no Bloco de Notas o arquivo `.me3` que você já usa para abrir o
+jogo com os outros mods e adicione no final, com o caminho de onde você extraiu:
 
 ```toml
 [[natives]]
 path = 'C:\caminho\para\elden-minimap\elden-minimap.dll'
 ```
 
-O caminho pode ser absoluto, como acima, ou relativo à pasta do arquivo `.me3`.
+Salve e continue abrindo o jogo por esse perfil, como sempre.
 
-Dois cuidados:
+### 3b. me3 portátil
+
+O me3 portátil não abre arquivos `.me3` com dois cliques. O jeito mais simples é colocar o
+minimapa no perfil padrão dele, o mesmo que o `launch-eldenring-mods.bat` usa. Assim funciona
+sozinho **e** junto com os mods que você já tem nesse perfil.
+
+1. Mova a pasta `elden-minimap` para **dentro da pasta do me3**, ao lado de `bin`:
+
+   ```
+   me3-windows-amd64\
+     bin\
+     elden-minimap\
+       elden-minimap.dll
+     eldenring-default.me3
+     launch-eldenring-mods.bat
+   ```
+
+2. Abra o `eldenring-default.me3` no Bloco de Notas e adicione no final:
+
+   ```toml
+   [[natives]]
+   path = 'elden-minimap/elden-minimap.dll'
+   ```
+
+3. Salve e dê dois cliques no `launch-eldenring-mods.bat`.
+
+Se preferir abrir só o minimapa, sem mexer no perfil padrão, use o terminal (com os caminhos
+da sua máquina):
+
+```powershell
+& "C:\caminho\me3-windows-amd64\bin\me3.exe" launch --profile "C:\caminho\elden-minimap\elden-minimap.me3"
+```
+
+### Cuidados ao editar um perfil `.me3`
 
 - Se o perfil tiver uma linha **`natives = []`**, apague essa linha. O me3 não aceita as duas
   formas no mesmo arquivo.
 - Se essa linha já listar outras DLLs, ponha o minimapa **dentro dos colchetes** em vez de
-  criar o bloco acima:
+  criar o bloco `[[natives]]`:
 
   ```toml
   natives = [ { path = 'outro-mod.dll' }, { path = 'C:\caminho\para\elden-minimap\elden-minimap.dll' } ]
   ```
+
+- O caminho da DLL pode ser absoluto (`C:\...`) ou relativo à pasta onde está o arquivo `.me3`.
 
 O me3 sempre abre o jogo **sem o anti-cheat**, então ele fica offline. Para jogar online,
 abra pela Steam normalmente.
