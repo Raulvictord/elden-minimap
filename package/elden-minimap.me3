@@ -1,0 +1,8 @@
+profileVersion = "v1"
+
+[[supports]]
+game = "eldenring"
+
+# Perfil do pacote de release: a DLL fica na mesma pasta que este arquivo.
+[[natives]]
+path = 'elden-minimap.dll'

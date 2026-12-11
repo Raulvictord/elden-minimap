@@ -76,6 +76,14 @@ configura o mouse — é o primeiro lugar a olhar se algo não funcionar.
 Só lê o jogo na **2.7.2.0** (e 2.7.2.1 JP). Em outra versão mostra "precisa de atualização"
 por 20 s e fica fora do caminho, em vez de arriscar um crash.
 
+## Instalar (release)
+
+1. Baixe o `elden-minimap-vX.Y.Z.zip` da página de releases e extraia a pasta `elden-minimap`.
+2. Abra o jogo com o perfil: dois cliques em `elden-minimap.me3` (me3 instalado) ou
+   `me3 launch --profile caminho\para\elden-minimap.me3` (me3 portátil).
+
+Jogue sempre offline com mods: o me3 abre o jogo sem o anti-cheat.
+
 ## Compilar e rodar
 
 Precisa do [Rust](https://rustup.rs) (toolchain MSVC), do Visual Studio Build Tools com C++ e do
@@ -96,6 +104,18 @@ Para usar junto de outros mods, adicione a DLL ao perfil `.me3` deles:
 [[natives]]
 path = 'C:\caminho\para\elden-minimap\target\release\elden_minimap.dll'
 ```
+
+## Publicar uma versão
+
+O workflow `.github/workflows/release.yml` compila e publica sozinho quando recebe uma tag:
+
+```
+git tag -a v0.2.0 -m "Notas desta versão"
+git push origin v0.2.0
+```
+
+A mensagem da tag vira as notas da release. O zip leva a DLL, o perfil `elden-minimap.me3`,
+o README, a licença e os créditos.
 
 ## Créditos
 

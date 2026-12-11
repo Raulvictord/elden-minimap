@@ -1,0 +1,59 @@
+name: release
+
+# Compila a DLL e monta o zip. Enviar uma tag v* (ex.: v0.2.0) também publica uma release no
+# GitHub, com a mensagem da tag como notas. Também dá para rodar à mão na aba Actions (só gera
+# o zip como artefato, sem release).
+#
+# Não roda a cada push: em repositório privado o runner Windows gasta minutos em dobro.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: rustup update stable --no-self-update && rustup default stable
+
+      - run: cargo build --release --locked
+
+      - name: Empacotar
+        shell: pwsh
+        run: |
+          $name = 'elden-minimap'
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { $env:GITHUB_SHA.Substring(0, 7) }
+          New-Item -ItemType Directory -Force "dist/$name" | Out-Null
+          Copy-Item target/release/elden_minimap.dll "dist/$name/$name.dll"
+          Copy-Item package/*, LICENSE, README.md "dist/$name"
+          # O tar grava caminhos com / no zip, diferente do Compress-Archive.
+          tar -a -cf "dist/$name-$version.zip" -C dist $name
+          Get-FileHash "dist/$name-$version.zip", "dist/$name/$name.dll" -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content -Encoding ascii dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elden-minimap
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+
+      - name: Publicar release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          # O checkout só traz o commit; busca a tag anotada para ler a mensagem.
+          git fetch --force origin "refs/tags/${tag}:refs/tags/${tag}"
+          $notes = (git tag -l --format='%(contents)' $tag) -join "`n"
+          $sums = (Get-Content dist/SHA256SUMS.txt) -join "`n"
+          @($notes, '', 'sha256', '```', $sums, '```') -join "`n" | Set-Content -Encoding utf8 notes.md
+          gh release create $tag dist/*.zip dist/SHA256SUMS.txt --title $tag --notes-file notes.md
